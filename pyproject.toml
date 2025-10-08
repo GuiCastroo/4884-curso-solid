@@ -3,7 +3,7 @@ name = "4884-curso-solid "
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "gscastroEfluxus",email = "guilherme.castro@efluxus.com.br"}
+    {name = "GuiCastroo",email = "gscastroo15@gmail.com"}
 ]
 readme = "README.md"
 requires-python = ">=3.11"
