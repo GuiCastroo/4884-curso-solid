@@ -1,4 +1,4 @@
-from aula2.domain.service.coupon.coupon_strategy import CouponStrategy
+from src.domain.service.coupon.coupon_strategy import CouponStrategy
 
 
 class ApplyCouponStrategy:
