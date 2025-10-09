@@ -1,15 +1,15 @@
 from typing import List
 
 from src.domain.ports.outbound.repository_protocol import (
-    GetRepositoryProtocol, UpdateRepositoryProtocol, DeleteRepositoryProtocol, InsertRepositoryProtocol
+    CartRepositoryProtocol
 )
-
+from src.domain.use_case.switch_cart_use_case import SwitchCartUseCase
 from src.domain.entities.cart import Cart
 
 LIST_CART: List[Cart] = []
 
 class CartRepository(
-        GetRepositoryProtocol, UpdateRepositoryProtocol, DeleteRepositoryProtocol, InsertRepositoryProtocol
+        CartRepositoryProtocol
 ):
     def __init__(self):
         self._carts = LIST_CART

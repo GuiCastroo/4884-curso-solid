@@ -1,48 +1,50 @@
-import uuid
+from enum import StrEnum, auto
 from typing import List, Optional
-from enum import Enum, auto
+from uuid import uuid4
 
-from src.domain.entities.produto import Produto
+from src.domain.entities.product import Product
 
-class CarrinhoStatus(Enum):
-    ATIVO = auto()
-    FINALIZADO = auto()
-    EXPIRADO = auto()
+
+class CartStatus(StrEnum):
+    ACTIVE = auto()
+    FINISHED = auto()
+    EXPIRED = auto()
 
 
 class Cart:
-    def __init__(self, produtos: List[Produto], carrinho_id: Optional[uuid.uuid4] = None):
-        self._produtos = produtos
-        self._carrinho_id = carrinho_id
-        self._status = CarrinhoStatus.ATIVO
+    def __init__(self, products: List[Product], cart_id: Optional[uuid4] = None):
+        self._products = products
+        self._cart_id = cart_id
+        self._status = CartStatus.ACTIVE
 
     def get_cart_id(self):
-        if not self._carrinho_id:
-            self._carrinho_id = uuid.uuid4()
-        return self._carrinho_id
+        if self._cart_id is None:
+            self._cart_id = uuid4()
+        return self._cart_id
 
-    def add_novo_produto(self, produto: Produto):
-        self._produtos.append(produto)
+    def add_new_product(self, produto: Product):
+        self._products.append(produto)
 
-    def remover_produto(self, produto: Produto):
-        self._produtos.remove(produto)
+    def remove_product(self, produto: Product):
+        self._products.remove(produto)
 
     def _cal_subtotal(self):
         prices = [
-            produto.get_preco() for produto in self._produtos if produto.is_available()
+            produto.get_price() for produto in self._products if produto.is_available()
         ]
         total = sum(prices)
         self._subtotal = total
         return total
 
     def get_subtotal(self):
-        return self._cal_subtotal()
+        self._cal_subtotal()
+        return self._subtotal
 
     def get_status(self):
         return self._status
 
-    def switch(self, new_status: CarrinhoStatus):
-        self._status = new_status
+    def switch(self, novo_status):
+        self._status = novo_status
         return self._status
 
 

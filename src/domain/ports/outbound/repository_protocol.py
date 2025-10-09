@@ -1,30 +1,44 @@
 from abc import ABC, abstractmethod
+from typing import Generic, TypeVar, List
+from src.domain.entities.cart import Cart
 
-class GetRepositoryProtocol(ABC):
+T = TypeVar('T')
+
+class GetRepositoryProtocol(ABC, Generic[T]):
     @abstractmethod
-    def read(self, item_id: str):
+    def read(self, item_id: str) -> T:
         pass
 
 
-class GetAllRepositoryProtocol(ABC):
+class GetAllRepositoryProtocols(ABC,  Generic[T]):
     @abstractmethod
-    def read_all(self):
+    def read_all(self) -> List[T]:
         pass
 
 
-class InsertRepositoryProtocol(ABC):
+class InsertRepositoryProtocol(ABC,  Generic[T]):
     @abstractmethod
-    def save(self, data: dict):
+    def save(self, data: T):
         pass
 
 
-class UpdateRepositoryProtocol(ABC):
-    @abstractmethod
-    def update(self, item_id: str, data: dict):
-        pass
-
-
-class DeleteRepositoryProtocol(ABC):
+class DeleteRepositoryProtocol(ABC, Generic[T]):
     @abstractmethod
     def delete(self, item_id: str):
         pass
+
+
+class UpdateRepositoryProtocol(ABC, Generic[T]):
+    @abstractmethod
+    def update(self, data: T, item_id: str):
+        pass
+
+
+class CartRepositoryProtocol(
+    GetRepositoryProtocol[Cart],
+    DeleteRepositoryProtocol[Cart],
+    InsertRepositoryProtocol[Cart],
+    UpdateRepositoryProtocol[Cart],
+    ABC
+):
+    pass

@@ -1,13 +1,10 @@
-from enum import Enum, auto
+from enum import StrEnum, auto
 from src.domain.service.coupon.coupon_strategy import (
     BackFridayCoupon, NatalCoupon, CouponStrategy
 )
-
-
-class TypeCoupon(Enum):
+class TypeCoupon(StrEnum):
     BLACK_FRIDAY = auto()
     NATAL = auto()
-
 
 class StrategyCouponFactory:
     _strategy_map = {
