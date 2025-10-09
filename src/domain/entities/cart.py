@@ -10,13 +10,13 @@ class CarrinhoStatus(Enum):
     EXPIRADO = auto()
 
 
-class Carrinho:
+class Cart:
     def __init__(self, produtos: List[Produto], carrinho_id: Optional[uuid.uuid4] = None):
         self._produtos = produtos
         self._carrinho_id = carrinho_id
         self._status = CarrinhoStatus.ATIVO
 
-    def get_carrinho_id(self):
+    def get_cart_id(self):
         if not self._carrinho_id:
             self._carrinho_id = uuid.uuid4()
         return self._carrinho_id
